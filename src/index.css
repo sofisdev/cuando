@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: #E2D6B5;
+  --c-bg-soft: #E8DCC0;
+  --c-bg-card: #EDE2C9;
+  --c-ink: #1C1610;
+  --c-ink-soft: #4A3D2A;
+  --c-ink-faint: rgba(28, 22, 16, 0.45);
+  --c-accent: #E89B1B;
+  --c-accent-deep: #B8761A;
+  --c-terra: #A24A22;
+  --c-sage: #2F6B3A;
+  --c-amber: #E07A1F;
+  --c-rose: #B83D2E;
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100%; background: var(--c-bg); color: var(--c-ink); font-family: var(--font-body); }
+body { overflow-x: hidden; }
+input, button, textarea, select { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--c-accent); color: var(--c-ink); }
+
+/* Sticker stamp */
+@keyframes stampIn {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  50%  { transform: scale(1.25) rotate(8deg); opacity: 1; }
+  70%  { transform: scale(0.92) rotate(-3deg); }
+  100% { transform: scale(1) rotate(var(--rot, -6deg)); opacity: 1; }
+}
+.stamp-in { animation: stampIn 420ms cubic-bezier(.34,1.56,.64,1) both; }
+
+@keyframes wobblePress {
+  0%,100% { transform: scale(1) rotate(0); }
+  50%      { transform: scale(0.92) rotate(-1.5deg); }
+}
+.press-wobble { animation: wobblePress 280ms ease-out; }
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.float-in { animation: floatIn 360ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes confettiPop {
+  0%   { transform: translate(0,0) rotate(0) scale(0); opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translate(var(--dx,40px), var(--dy,-40px)) rotate(var(--rz,180deg)) scale(1); opacity: 0; }
+}
+.confetti-piece { animation: confettiPop 900ms cubic-bezier(.2,.8,.2,1) forwards; }
+
+/* Drawn underline accent */
+.drawn-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8'><path d='M2 5 Q 50 1, 100 4 T 198 3' stroke='%23E8B547' stroke-width='3' stroke-linecap='round' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 8px;
+  padding-bottom: 6px;
+}
+
+/* Scrollbar */
+.scroll-pane { overflow-y: auto; scrollbar-width: none; }
+.scroll-pane::-webkit-scrollbar { display: none; }
+
+/* Shake */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60%  { transform: translateX(-4px); }
+  40%,80%  { transform: translateX(4px); }
+}
+.shake { animation: shake 320ms ease-out; }
+
+/* Link copied flash */
+@keyframes flashGold {
+  0%   { background-color: var(--c-bg-card); }
+  40%  { background-color: #FBE9B7; }
+  100% { background-color: var(--c-bg-card); }
+}
+.flash-gold { animation: flashGold 700ms ease-out; }
+
+/* Tap target */
+.tap44 { min-width: 44px; min-height: 44px; }
+
+/* Date input */
+input[type="date"] {
+  -webkit-appearance: none; appearance: none;
+  background: transparent; border: none; outline: none;
+  color: var(--c-ink); font-family: var(--font-body);
+  font-size: 16px; padding: 0; width: 100%;
+}
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.45; cursor: pointer; }
